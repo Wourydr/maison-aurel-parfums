@@ -74,25 +74,25 @@ export const Navbar: React.FC = () => {
       />
 
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 no-print ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 safe-top no-print ${
           scrolled
-            ? 'bg-[#0A0908]/88 backdrop-blur-xl border-b border-[#C8A26A]/16 shadow-[0_12px_40px_rgba(0,0,0,0.6)]'
-            : 'bg-gradient-to-b from-[#0A0908]/92 via-[#0A0908]/55 to-transparent'
+            ? 'bg-[#0A0908]/92 backdrop-blur-xl border-b border-[#C8A26A]/16 shadow-[0_12px_40px_rgba(0,0,0,0.6)]'
+            : 'bg-gradient-to-b from-[#0A0908]/94 via-[#0A0908]/62 to-transparent'
         }`}
       >
         {/* Top Prestige Announcement Ribbon */}
         <div
-          className={`transition-all duration-400 overflow-hidden border-b border-[#C8A26A]/10 bg-[#12100E]/90 ${
+          className={`transition-all duration-400 overflow-hidden border-b border-[#C8A26A]/10 bg-[#12100E]/92 ${
             scrolled ? 'max-h-0 opacity-0 border-transparent' : 'max-h-10 opacity-100'
           }`}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between text-[10.5px] tracking-[0.2em] uppercase text-[#C8A26A]/90">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 h-8 sm:h-9 flex items-center justify-between text-[9.5px] sm:text-[10.5px] tracking-[0.1em] sm:tracking-[0.2em] uppercase text-[#C8A26A]/90">
             <span className="hidden md:inline-flex items-center gap-2">
               <Sparkles className="w-3 h-3" />
               Gravure dorée sur mesure offerte sur chaque flacon
             </span>
-            <span className="mx-auto md:mx-0 text-center text-[#F4EFE6]/85">
-              Livraison VIP 2h Dakar & Abidjan · Paiement{' '}
+            <span className="mx-auto md:mx-0 text-center text-[#F4EFE6]/88 truncate">
+              Livraison 2h Dakar & Abidjan ·{' '}
               <span className="text-[#1DC4FF] font-semibold">Wave</span> &{' '}
               <span className="text-[#FF6600] font-semibold">Orange Money</span>
             </span>
@@ -102,14 +102,14 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Main Navigation Row */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+        {/* Main Navigation Row (3-col mobile grid prevents any logo/icon overlap down to 320px) */}
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-15 sm:h-18 grid grid-cols-[1fr_auto_1fr] lg:flex items-center justify-between gap-2 sm:gap-4">
           {/* Left Navigation Links (Desktop) + Hamburger (Mobile) */}
-          <div className="flex items-center gap-6 flex-1">
+          <div className="flex items-center gap-2 sm:gap-6 lg:flex-1 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Ouvrir le menu"
-              className="lg:hidden p-2 -ml-2 text-[#F4EFE6] hover:text-[#E6C994] transition-colors cursor-pointer"
+              className="lg:hidden p-2 -ml-1.5 text-[#F4EFE6] hover:text-[#E6C994] transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -147,19 +147,19 @@ export const Navbar: React.FC = () => {
           {/* Center Brand Monogram */}
           <Link
             to="/"
-            className="flex flex-col items-center group shrink-0"
+            className="flex flex-col items-center group shrink-0 justify-self-center"
             aria-label="Maison Aurel Accueil"
           >
-            <span className="font-display text-2xl sm:text-[27px] tracking-[0.28em] font-normal text-[#F4EFE6] group-hover:text-[#E6C994] transition-colors leading-none">
+            <span className="font-display text-[16px] sm:text-2xl lg:text-[27px] tracking-[0.14em] sm:tracking-[0.28em] font-normal text-[#F4EFE6] group-hover:text-[#E6C994] transition-colors leading-none whitespace-nowrap">
               MAISON AUREL
             </span>
-            <span className="text-[9px] tracking-[0.42em] uppercase text-[#C8A26A]/85 mt-1">
+            <span className="text-[7.5px] sm:text-[9px] tracking-[0.26em] sm:tracking-[0.42em] uppercase text-[#C8A26A]/85 mt-0.5 sm:mt-1">
               Haute Parfumerie
             </span>
           </Link>
 
           {/* Right Utilities */}
-          <div className="flex items-center justify-end gap-2 sm:gap-3.5 flex-1">
+          <div className="flex items-center justify-end gap-1 sm:gap-3.5 lg:flex-1 min-w-0">
             {/* Currency Switcher XOF / EUR */}
             <div
               className="hidden sm:flex items-center rounded-full bg-[#161412] border border-[#C8A26A]/22 p-0.5 text-[10.5px] font-mono-lux"
@@ -191,9 +191,9 @@ export const Navbar: React.FC = () => {
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Rechercher un parfum"
-              className="p-2 text-[#F4EFE6]/80 hover:text-[#E6C994] transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 text-[#F4EFE6]/80 hover:text-[#E6C994] transition-colors cursor-pointer"
             >
-              <Search className="w-[18px] h-[18px]" />
+              <Search className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
             </button>
 
             <Link
@@ -210,7 +210,7 @@ export const Navbar: React.FC = () => {
             <button
               onClick={openCart}
               aria-label="Ouvrir votre panier"
-              className="relative inline-flex items-center gap-2 rounded-full border border-[#C8A26A]/32 bg-[#161412]/80 hover:border-[#E6C994] hover:bg-[#1E1A16] px-3 sm:px-3.5 py-1.5 transition-all cursor-pointer group"
+              className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#C8A26A]/32 bg-[#161412]/80 hover:border-[#E6C994] hover:bg-[#1E1A16] px-2.5 sm:px-3.5 py-1.5 transition-all cursor-pointer group"
             >
               <ShoppingBag className="w-4 h-4 text-[#E6C994] group-hover:scale-105 transition-transform" />
               <span className="hidden md:inline text-[11px] tracking-[0.16em] uppercase text-[#F4EFE6]">
@@ -307,47 +307,49 @@ export const Navbar: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[85] bg-[#080706]/96 backdrop-blur-2xl flex flex-col justify-between p-6"
+            className="fixed inset-0 h-[100dvh] z-[85] bg-[#080706]/97 backdrop-blur-2xl flex flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto"
           >
             <div className="flex items-center justify-between border-b border-[#C8A26A]/18 pb-4">
               <div>
-                <span className="font-display text-2xl tracking-[0.24em] text-[#F4EFE6]">
+                <span className="font-display text-2xl tracking-[0.22em] text-[#F4EFE6]">
                   MAISON AUREL
                 </span>
                 <p className="text-[9px] tracking-[0.35em] uppercase text-[#C8A26A]">
-                  Haute Parfumerie
+                  Haute Parfumerie · Paris · Dakar · Abidjan
                 </p>
               </div>
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-[#F4EFE6]"
+                aria-label="Fermer le menu"
+                className="p-2.5 rounded-full border border-[#C8A26A]/25 text-[#F4EFE6]"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <nav className="flex flex-col gap-5 my-auto py-8">
+            <nav className="flex flex-col gap-3.5 my-auto py-6">
               {[
                 { label: 'Accueil', action: () => navigate('/') },
                 { label: 'La Collection (8 Créations)', action: () => navigate('/collection') },
-                { label: 'Diagnostic Olfactif Sur-Mesure', action: () => scrollToSection('diagnostic') },
+                { label: 'Diagnostic Olfactif IA', action: () => scrollToSection('diagnostic') },
                 { label: 'Atelier Gravure Dorée', action: () => scrollToSection('atelier-gravure') },
                 { label: 'Savoir-Faire & Pyramide', action: () => scrollToSection('savoir-faire') },
+                { label: 'Mes Favoris', action: () => navigate('/collection?filter=wishlist') },
                 { label: 'Paiement Wave & Orange Money', action: () => navigate('/checkout') },
               ].map((link, idx) => (
                 <motion.button
                   key={link.label}
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * idx }}
+                  transition={{ delay: 0.04 * idx }}
                   onClick={() => {
                     setMobileMenuOpen(false);
                     link.action();
                   }}
-                  className="text-left font-display text-3xl text-[#F4EFE6] hover:text-[#E6C994] transition-colors flex items-center justify-between border-b border-[#C8A26A]/10 pb-3"
+                  className="text-left font-display text-2xl sm:text-3xl text-[#F4EFE6] hover:text-[#E6C994] transition-colors flex items-center justify-between border-b border-[#C8A26A]/10 pb-3"
                 >
                   <span>{link.label}</span>
-                  <ArrowRight className="w-5 h-5 text-[#C8A26A]/65" />
+                  <ArrowRight className="w-4 h-4 text-[#C8A26A]/70 shrink-0" />
                 </motion.button>
               ))}
             </nav>
@@ -357,7 +359,7 @@ export const Navbar: React.FC = () => {
               <div className="flex items-center rounded-full bg-[#161412] border border-[#C8A26A]/25 p-1 text-xs font-mono-lux">
                 <button
                   onClick={() => setCurrency('XOF')}
-                  className={`px-3 py-1 rounded-full ${
+                  className={`px-3.5 py-1.5 rounded-full ${
                     currency === 'XOF' ? 'bg-[#C8A26A] text-[#0A0908] font-bold' : 'text-[#9E9589]'
                   }`}
                 >
@@ -365,7 +367,7 @@ export const Navbar: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setCurrency('EUR')}
-                  className={`px-3 py-1 rounded-full ${
+                  className={`px-3.5 py-1.5 rounded-full ${
                     currency === 'EUR' ? 'bg-[#C8A26A] text-[#0A0908] font-bold' : 'text-[#9E9589]'
                   }`}
                 >

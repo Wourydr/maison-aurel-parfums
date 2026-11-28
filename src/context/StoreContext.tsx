@@ -67,7 +67,7 @@ interface StoreContextValue {
   isCartOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
-  addToCart: (item: Omit<CartItem, 'key'>) => void;
+  addToCart: (item: Omit<CartItem, 'key'>, options?: { openDrawer?: boolean }) => void;
   updateQuantity: (key: string, delta: number) => void;
   removeFromCart: (key: string) => void;
   clearCart: () => void;
@@ -179,7 +179,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const addToCart = useCallback(
-    (item: Omit<CartItem, 'key'>) => {
+    (item: Omit<CartItem, 'key'>, options?: { openDrawer?: boolean }) => {
       const key = `${item.productId}__${item.sizeMl}__${(item.engravingText || '').trim().toUpperCase()}__${item.giftWrap ? 'gift' : 'std'}`;
       setCart((prev) => {
         const existing = prev.find((i) => i.key === key);
@@ -196,7 +196,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           ? `${item.sizeMl} · Gravure « ${item.engravingText} »`
           : item.sizeMl
       );
-      setIsCartOpen(true);
+      if (options?.openDrawer !== false) {
+        setIsCartOpen(true);
+      }
     },
     [showToast]
   );

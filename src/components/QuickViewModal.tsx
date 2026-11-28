@@ -46,7 +46,7 @@ export const QuickViewModal: React.FC = () => {
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-3xl rounded-3xl bg-[#110F0D] border border-[#C8A26A]/28 overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.9)] grid grid-cols-1 md:grid-cols-12"
+          className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-3xl bg-[#110F0D] border border-[#C8A26A]/28 shadow-[0_30px_100px_rgba(0,0,0,0.9)] grid grid-cols-1 md:grid-cols-12"
         >
           <button
             onClick={() => setQuickViewProduct(null)}

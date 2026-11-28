@@ -58,39 +58,39 @@ export const EngravingAtelier: React.FC = () => {
 
               {/* Exact overlay positioned directly inside the physical linen label of bottle-engraving-blank.jpg */}
               <div
-                className="absolute flex flex-col items-center justify-between text-center px-3 py-3 pointer-events-none select-none"
+                className="absolute flex flex-col items-center justify-between text-center px-1 sm:px-2.5 py-2 sm:py-3 pointer-events-none select-none"
                 style={{
-                  left: '38.5%',
-                  right: '38%',
+                  left: '37.5%',
+                  right: '37%',
                   top: '45%',
                   bottom: '33.5%',
                 }}
               >
-                <span className="text-[7px] sm:text-[8.5px] tracking-[0.28em] uppercase text-[#4B3C2B]/85 font-medium">
+                <span className="text-[5.5px] sm:text-[8.5px] tracking-[0.2em] sm:tracking-[0.28em] uppercase text-[#4B3C2B]/85 font-medium">
                   MAISON AUREL
                 </span>
 
-                <div className="my-auto space-y-1">
-                  <p className="font-display text-sm sm:text-lg font-semibold tracking-[0.08em] text-[#2D2218] uppercase leading-tight">
+                <div className="my-auto space-y-0.5 sm:space-y-1 w-full">
+                  <p className="font-display text-[10.5px] sm:text-lg font-semibold tracking-[0.05em] sm:tracking-[0.08em] text-[#2D2218] uppercase leading-tight">
                     {selectedProduct.name}
                   </p>
-                  <div className="w-8 h-[1px] bg-[#9E7E4C]/65 mx-auto" />
-                  <p className="text-[6.5px] sm:text-[7.5px] tracking-[0.2em] uppercase text-[#5C4934]">
+                  <div className="w-6 sm:w-8 h-[1px] bg-[#9E7E4C]/65 mx-auto" />
+                  <p className="text-[5px] sm:text-[7.5px] tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[#5C4934]">
                     {selectedProduct.concentration}
                   </p>
                 </div>
 
                 {/* Live Personalized Foil Engraving Line */}
-                <div className="w-full pt-1 border-t border-[#9E7E4C]/30">
-                  <span className="text-[6px] tracking-[0.24em] uppercase text-[#7C6342] block mb-0.5">
+                <div className="w-full pt-0.5 sm:pt-1 border-t border-[#9E7E4C]/35">
+                  <span className="text-[4.8px] sm:text-[6px] tracking-[0.16em] sm:tracking-[0.24em] uppercase text-[#6D5333] block mb-0.5">
                     ÉDITION PRIVÉE
                   </span>
                   <p
-                    className={`truncate transition-all duration-300 ${
+                    className={`w-full overflow-hidden text-ellipsis whitespace-nowrap transition-all duration-300 ${
                       fontStyle === 'script'
-                        ? 'font-display italic text-sm sm:text-base tracking-wide'
-                        : 'font-display uppercase text-[11px] sm:text-[13px] tracking-[0.2em] font-semibold'
-                    } ${finish === 'gold' ? 'engraved-foil' : 'text-[#201812]'}`}
+                        ? 'font-display italic text-[9.5px] sm:text-[15px] tracking-normal font-medium'
+                        : 'font-display uppercase text-[8px] sm:text-[12px] tracking-[0.06em] sm:tracking-[0.16em] font-bold'
+                    } ${finish === 'gold' ? 'engraved-foil' : 'text-[#1D150E]'}`}
                   >
                     {customText.trim() || 'VOTRE NOM'}
                   </p>

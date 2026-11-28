@@ -29,7 +29,7 @@ export const ProductDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const product = FRAGRANCES.find((f) => f.slug === slug) || FRAGRANCES[0];
 
-  const { formatPrice, addToCart, wishlist, toggleWishlist, showToast } = useStore();
+  const { formatPrice, addToCart, closeCart, wishlist, toggleWishlist, showToast } = useStore();
   const isWished = wishlist.includes(product.id);
 
   const [selectedSizeIdx, setSelectedSizeIdx] = useState(product.sizes.length > 1 ? 1 : 0);
@@ -92,7 +92,8 @@ export const ProductDetailPage: React.FC = () => {
   };
 
   const handleExpressCheckout = () => {
-    addToCart(buildCartPayload());
+    addToCart(buildCartPayload(), { openDrawer: false });
+    closeCart();
     navigate('/checkout');
   };
 
@@ -392,29 +393,31 @@ export const ProductDetailPage: React.FC = () => {
                 <span className="text-[11px] text-[#9E9589]">{activeSize.label}</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 {product.sizes.map((sz, idx) => {
                   const active = idx === selectedSizeIdx;
                   return (
                     <button
                       key={sz.ml}
                       onClick={() => setSelectedSizeIdx(idx)}
-                      className={`relative p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+                      className={`relative p-3 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all cursor-pointer ${
                         active
                           ? 'bg-[#C8A26A]/14 border-[#E6C994] shadow-[0_0_28px_rgba(200,162,106,0.16)]'
                           : 'bg-[#12100E] border-[#C8A26A]/16 hover:border-[#C8A26A]/42'
                       }`}
                     >
                       {sz.badge && (
-                        <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-[#C8A26A] text-[#0A0908] text-[9px] font-bold uppercase tracking-wider">
+                        <span className="hidden sm:inline-block absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-[#C8A26A] text-[#0A0908] text-[9px] font-bold uppercase tracking-wider">
                           {sz.badge}
                         </span>
                       )}
-                      <div className="flex items-center justify-between">
-                        <span className="font-display text-xl text-[#F4EFE6]">{sz.ml}</span>
-                        {active && <Check className="w-4 h-4 text-[#E6C994]" />}
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-display text-base sm:text-xl text-[#F4EFE6] leading-tight">
+                          {sz.ml}
+                        </span>
+                        {active && <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E6C994] shrink-0" />}
                       </div>
-                      <span className="font-mono-lux text-xs text-[#E6C994] block mt-1">
+                      <span className="font-mono-lux text-[10.5px] sm:text-xs text-[#E6C994] block mt-1 truncate">
                         {formatPrice(sz.priceXof, sz.priceEur)}
                       </span>
                     </button>
@@ -849,7 +852,7 @@ export const ProductDetailPage: React.FC = () => {
               </h2>
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {related.map((item, idx) => (
               <ProductCard key={item.id} fragrance={item} index={idx} />
             ))}
@@ -882,16 +885,16 @@ export const ProductDetailPage: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Sticky Luxury Bottom Bar on Scroll */}
+      {/* Sticky Luxury Bottom Bar on Scroll (Safe-Area & Mobile Wave/OM Express Ready) */}
       <AnimatePresence>
         {showStickyBar && (
           <motion.div
             initial={{ y: 100 }}
             animate={{ y: 0 }}
             exit={{ y: 100 }}
-            className="fixed bottom-0 inset-x-0 z-30 bg-[#0D0B0A]/94 backdrop-blur-xl border-t border-[#C8A26A]/25 px-4 py-3 no-print"
+            className="fixed bottom-0 inset-x-0 z-40 bg-[#0D0B0A]/96 backdrop-blur-xl border-t border-[#C8A26A]/28 px-3.5 sm:px-4 pt-3 safe-bottom no-print"
           >
-            <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
               <div className="flex items-center gap-3 min-w-0">
                 <img
                   src={product.image}
@@ -899,25 +902,26 @@ export const ProductDetailPage: React.FC = () => {
                   className="w-10 h-12 object-cover rounded-lg border border-[#C8A26A]/25 hidden sm:block"
                 />
                 <div className="min-w-0">
-                  <p className="font-display text-xl text-[#F4EFE6] truncate leading-none">
+                  <p className="font-display text-lg sm:text-xl text-[#F4EFE6] truncate leading-none">
                     {product.name}
                   </p>
-                  <p className="text-xs font-mono-lux text-[#C8A26A] mt-0.5">
-                    {activeSize.ml} · {formatPrice(activeSize.priceXof, activeSize.priceEur)}
+                  <p className="text-[11px] sm:text-xs font-mono-lux text-[#C8A26A] mt-0.5 truncate">
+                    <span className="hidden sm:inline">{activeSize.ml} · </span>
+                    {formatPrice(activeSize.priceXof, activeSize.priceEur)}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 shrink-0">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={handleAddToCart}
-                  className="gold-shimmer-btn px-6 py-2.5 rounded-full bg-[#C8A26A] text-[#0A0908] font-semibold text-xs tracking-[0.18em] uppercase cursor-pointer"
+                  className="gold-shimmer-btn px-4 sm:px-6 py-2.5 rounded-full bg-[#C8A26A] text-[#0A0908] font-semibold text-[11px] sm:text-xs tracking-[0.14em] sm:tracking-[0.18em] uppercase cursor-pointer"
                 >
-                  Ajouter à l’Écrin
+                  Ajouter
                 </button>
                 <button
                   onClick={handleExpressCheckout}
-                  className="hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#1DC4FF]/50 text-[#1DC4FF] hover:bg-[#1DC4FF]/10 text-xs uppercase tracking-wider cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3.5 sm:px-5 py-2.5 rounded-full border border-[#1DC4FF]/55 bg-[#1DC4FF]/10 text-[#1DC4FF] hover:bg-[#1DC4FF]/18 text-[11px] sm:text-xs font-medium uppercase tracking-wider cursor-pointer"
                 >
                   <Zap className="w-3.5 h-3.5" />
                   <span>Wave / OM</span>

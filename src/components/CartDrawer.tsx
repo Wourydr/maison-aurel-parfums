@@ -84,13 +84,13 @@ export const CartDrawer: React.FC = () => {
             className="fixed inset-0 z-[75] bg-black/72 backdrop-blur-sm no-print"
           />
 
-          {/* Slide-over Panel */}
+          {/* Slide-over Panel (Full dvh & safe-area ready for mobile Safari/Chrome) */}
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 32, stiffness: 300 }}
-            className="fixed top-0 right-0 bottom-0 z-[76] w-full max-w-[460px] bg-[#0D0B0A] border-l border-[#C8A26A]/22 flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.9)] no-print"
+            className="fixed top-0 right-0 h-[100dvh] z-[76] w-full max-w-[460px] bg-[#0D0B0A] border-l border-[#C8A26A]/22 flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.9)] safe-top no-print"
           >
             {/* Header */}
             <div className="px-6 py-5 border-b border-[#C8A26A]/15 flex items-center justify-between">
@@ -344,7 +344,7 @@ export const CartDrawer: React.FC = () => {
 
             {/* Footer Totals & Checkout CTA */}
             {cart.length > 0 && (
-              <div className="p-6 border-t border-[#C8A26A]/16 bg-[#110F0D] space-y-4">
+              <div className="p-5 sm:p-6 safe-bottom border-t border-[#C8A26A]/16 bg-[#110F0D] space-y-4">
                 <div className="space-y-1.5 text-sm">
                   <div className="flex justify-between text-[#9E9589]">
                     <span>Sous-total</span>

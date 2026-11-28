@@ -184,16 +184,16 @@ export const CollectionPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Family Pills Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#C8A26A]/12">
-            <div className="flex flex-wrap gap-2">
+          {/* Family Pills Row (Swipeable on mobile) */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[#C8A26A]/12">
+            <div className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
               {(['Tous', ...OLFACTORY_FAMILIES] as const).map((fam) => {
                 const active = selectedFamily === fam;
                 return (
                   <button
                     key={fam}
                     onClick={() => setSelectedFamily(fam)}
-                    className={`px-4 py-1.5 rounded-full text-[11px] tracking-[0.15em] uppercase transition-all cursor-pointer ${
+                    className={`px-4 py-1.5 rounded-full text-[11px] tracking-[0.14em] uppercase transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-[#C8A26A] text-[#0A0908] font-semibold'
                         : 'bg-[#171411] border border-[#C8A26A]/15 text-[#9E9589] hover:text-[#F4EFE6]'
@@ -205,15 +205,15 @@ export const CollectionPage: React.FC = () => {
               })}
             </div>
 
-            <span className="text-xs font-mono-lux text-[#9E9589]">
+            <span className="text-xs font-mono-lux text-[#9E9589] shrink-0">
               {filtered.length} {filtered.length > 1 ? 'créations' : 'création'}
             </span>
           </div>
         </div>
 
-        {/* Grid */}
+        {/* 2-Column Mobile Boutique Grid -> 4-Column Desktop */}
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {filtered.map((fragrance, idx) => (
               <ProductCard key={fragrance.id} fragrance={fragrance} index={idx} />
             ))}

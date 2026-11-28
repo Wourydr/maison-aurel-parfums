@@ -21,6 +21,7 @@ import {
   PenTool,
   MapPin,
   ShoppingBag,
+  ChevronDown,
 } from 'lucide-react';
 import {
   useStore,
@@ -117,6 +118,7 @@ export const CheckoutPage: React.FC = () => {
   const [processingStep, setProcessingStep] = useState<number>(0); // 0 = idle, 1..3 = steps
   const [completedOrder, setCompletedOrder] = useState<OrderRecord | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
 
   // Update city default when country changes
   const handleCountryChange = (newCode: string) => {
@@ -555,25 +557,100 @@ export const CheckoutPage: React.FC = () => {
   // VIEW C: MAIN LUXURY CHECKOUT (WAVE + ORANGE MONEY + CARD + COD)
   // =========================================================================
   return (
-    <main className="min-h-screen pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen pt-24 sm:pt-28 pb-20 sm:pb-24 px-3.5 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#C8A26A]/16 pb-6">
+        <div className="mb-6 sm:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#C8A26A]/16 pb-5 sm:pb-6">
           <div>
-            <span className="inline-flex items-center gap-2 text-[11px] tracking-[0.28em] uppercase text-[#C8A26A]">
+            <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] tracking-[0.24em] uppercase text-[#C8A26A]">
               <Lock className="w-3.5 h-3.5" />
               Paiement Crypté SSL 256-bit
             </span>
-            <h1 className="font-display text-4xl sm:text-5xl text-[#F4EFE6] mt-2 font-light">
+            <h1 className="font-display text-3xl sm:text-5xl text-[#F4EFE6] mt-1.5 font-light">
               Finaliser votre <span className="italic text-[#E6C994]">Commande VIP</span>
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <WaveLogo />
-            <OrangeMoneyLogo />
-            <CardBadge />
+            <WaveLogo className="h-6 sm:h-7" />
+            <OrangeMoneyLogo className="h-6 sm:h-7" />
+            <CardBadge className="h-6 sm:h-7" />
           </div>
+        </div>
+
+        {/* MOBILE TOP COLLAPSIBLE ORDER SUMMARY (Shopify Plus / Luxury Best Practice) */}
+        <div className="lg:hidden mb-6 rounded-2xl bg-[#110F0D] border border-[#C8A26A]/24 overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setMobileSummaryOpen((v) => !v)}
+            className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <ShoppingBag className="w-4 h-4 text-[#C8A26A] shrink-0" />
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-[#F4EFE6] truncate">
+                  {mobileSummaryOpen ? 'Masquer le détail' : 'Voir votre commande'} (
+                  {cart.reduce((a, b) => a + b.quantity, 0)})
+                </p>
+                <p className="text-[10.5px] text-[#9E9589]">
+                  Gravure Or & 2 échantillons offerts
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="font-mono-lux text-sm font-semibold text-[#E6C994]">
+                {formatPrice(totalXof, totalEur)}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#C8A26A] transition-transform duration-300 ${
+                  mobileSummaryOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </div>
+          </button>
+
+          <AnimatePresence initial={false}>
+            {mobileSummaryOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="overflow-hidden border-t border-[#C8A26A]/14"
+              >
+                <div className="p-4 space-y-3 bg-[#0E0C0A]">
+                  {cart.map((item) => (
+                    <div key={item.key} className="flex items-center gap-3">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-12 h-15 object-cover rounded-lg border border-[#C8A26A]/20 shrink-0"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="font-display text-lg text-[#F4EFE6] leading-tight truncate">
+                          {item.name} × {item.quantity}
+                        </p>
+                        <p className="text-[11px] text-[#9E9589]">{item.sizeMl}</p>
+                        {item.engravingText && (
+                          <p className="text-[10.5px] text-[#E6C994] truncate">
+                            ✦ Gravure : « {item.engravingText} »
+                          </p>
+                        )}
+                      </div>
+                      <span className="font-mono-lux text-xs text-[#F4EFE6] shrink-0">
+                        {formatPrice(item.priceXof * item.quantity, item.priceEur * item.quantity)}
+                      </span>
+                    </div>
+                  ))}
+                  <div className="pt-2.5 border-t border-[#C8A26A]/12 flex justify-between text-xs text-[#9E9589]">
+                    <span>Livraison</span>
+                    <span className="text-[#E6C994] font-mono-lux">
+                      {shippingXof === 0 ? 'Offerte' : formatPrice(shippingXof, shippingEur)}
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         <form onSubmit={handleConfirmPayment} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -645,7 +722,7 @@ export const CheckoutPage: React.FC = () => {
                     Téléphone / WhatsApp
                   </label>
                   <div className="flex">
-                    <span className="px-3.5 py-3 rounded-l-xl bg-[#181512] border border-r-0 border-[#C8A26A]/22 text-sm font-mono-lux text-[#E6C994]">
+                    <span className="px-3.5 py-3 rounded-l-xl bg-[#181512] border border-r-0 border-[#C8A26A]/22 text-sm font-mono-lux text-[#E6C994] shrink-0">
                       {country.dial}
                     </span>
                     <input
@@ -654,7 +731,7 @@ export const CheckoutPage: React.FC = () => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="77 840 12 45"
-                      className="flex-1 bg-[#0A0908] border border-[#C8A26A]/22 focus:border-[#E6C994] rounded-r-xl px-4 py-3 text-sm font-mono-lux text-[#F4EFE6] focus:outline-none"
+                      className="flex-1 min-w-0 bg-[#0A0908] border border-[#C8A26A]/22 focus:border-[#E6C994] rounded-r-xl px-3.5 py-3 text-base sm:text-sm font-mono-lux text-[#F4EFE6] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -897,7 +974,7 @@ export const CheckoutPage: React.FC = () => {
                           Votre numéro de compte Wave ({country.name})
                         </label>
                         <div className="flex">
-                          <span className="px-4 py-3.5 rounded-l-xl bg-[#0A2533] border border-r-0 border-[#1DC4FF]/35 font-mono-lux text-sm text-[#1DC4FF]">
+                          <span className="px-3.5 sm:px-4 py-3.5 rounded-l-xl bg-[#0A2533] border border-r-0 border-[#1DC4FF]/35 font-mono-lux text-sm text-[#1DC4FF] shrink-0">
                             {country.dial}
                           </span>
                           <input
@@ -905,7 +982,7 @@ export const CheckoutPage: React.FC = () => {
                             value={wavePhone}
                             onChange={(e) => setWavePhone(e.target.value)}
                             placeholder="77 840 12 45"
-                            className="flex-1 bg-[#07131A] border border-[#1DC4FF]/35 focus:border-[#1DC4FF] rounded-r-xl px-4 py-3.5 font-mono-lux text-base text-white focus:outline-none"
+                            className="flex-1 min-w-0 bg-[#07131A] border border-[#1DC4FF]/35 focus:border-[#1DC4FF] rounded-r-xl px-3.5 sm:px-4 py-3.5 font-mono-lux text-base text-white focus:outline-none"
                           />
                         </div>
                         <p className="text-xs text-[#93BFD1] leading-relaxed">
@@ -1019,7 +1096,7 @@ export const CheckoutPage: React.FC = () => {
                         Numéro Orange Money
                       </label>
                       <div className="flex">
-                        <span className="px-4 py-3 rounded-l-xl bg-[#2A1508] border border-r-0 border-[#FF6600]/35 font-mono-lux text-sm text-[#FF8C42]">
+                        <span className="px-3.5 sm:px-4 py-3 rounded-l-xl bg-[#2A1508] border border-r-0 border-[#FF6600]/35 font-mono-lux text-sm text-[#FF8C42] shrink-0">
                           {country.dial}
                         </span>
                         <input
@@ -1027,17 +1104,17 @@ export const CheckoutPage: React.FC = () => {
                           value={omPhone}
                           onChange={(e) => setOmPhone(e.target.value)}
                           placeholder="77 840 12 45"
-                          className="flex-1 bg-[#0E0906] border border-[#FF6600]/35 focus:border-[#FF6600] rounded-r-xl px-4 py-3 font-mono-lux text-base text-white focus:outline-none"
+                          className="flex-1 min-w-0 bg-[#0E0906] border border-[#FF6600]/35 focus:border-[#FF6600] rounded-r-xl px-3.5 sm:px-4 py-3 font-mono-lux text-base text-white focus:outline-none"
                         />
                       </div>
                     </div>
 
-                    {/* 4-Digit OTP Boxes */}
+                    {/* 4-Digit OTP Boxes (Thumb-optimized grid for 360px+ smartphones) */}
                     <div>
                       <label className="text-xs text-[#FFD9BF] block mb-2">
                         Étape 2 · Saisissez le code temporaire OTP (4 chiffres)
                       </label>
-                      <div className="flex items-center gap-3">
+                      <div className="grid grid-cols-4 gap-2.5 max-w-[264px]">
                         {otpDigits.map((digit, i) => (
                           <input
                             key={i}
@@ -1046,6 +1123,7 @@ export const CheckoutPage: React.FC = () => {
                             }}
                             type="text"
                             inputMode="numeric"
+                            autoComplete={i === 0 ? 'one-time-code' : 'off'}
                             maxLength={1}
                             value={digit}
                             onChange={(e) => handleOtpChange(i, e.target.value)}
@@ -1055,7 +1133,7 @@ export const CheckoutPage: React.FC = () => {
                               }
                             }}
                             placeholder="•"
-                            className="w-14 h-14 text-center rounded-xl bg-[#0E0906] border border-[#FF6600]/45 focus:border-[#FF6600] font-mono-lux text-2xl text-white focus:outline-none shadow-inner"
+                            className="w-full h-14 text-center rounded-xl bg-[#0E0906] border border-[#FF6600]/45 focus:border-[#FF6600] font-mono-lux text-2xl text-white focus:outline-none shadow-inner"
                           />
                         ))}
                       </div>
@@ -1180,7 +1258,7 @@ export const CheckoutPage: React.FC = () => {
               {/* Primary Payment Submit Button */}
               <button
                 type="submit"
-                className={`gold-shimmer-btn w-full py-4 rounded-full font-semibold text-xs tracking-[0.22em] uppercase flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xl ${
+                className={`gold-shimmer-btn w-full px-6 py-4 rounded-full font-semibold text-xs tracking-[0.18em] sm:tracking-[0.22em] uppercase flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xl ${
                   paymentMethod === 'wave'
                     ? 'bg-gradient-to-r from-[#12A9E0] via-[#34D0FF] to-[#1DC4FF] text-[#051824] shadow-[0_12px_36px_rgba(29,196,255,0.28)]'
                     : paymentMethod === 'orange_money'
@@ -1213,7 +1291,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
 
               {/* Cart Items */}
-              <div className="space-y-4 max-h-[340px] overflow-y-auto pr-1">
+              <div className="space-y-4 max-h-[340px] overflow-y-auto pt-2.5 pr-1">
                 {cart.map((item) => (
                   <div key={item.key} className="flex gap-3.5">
                     <div className="relative shrink-0">

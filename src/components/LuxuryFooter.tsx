@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { MapPin, Phone, Clock, Send, Check, MessageCircle, ShieldCheck } from 'lucide-react';
 import { BOUTIQUES } from '../data/fragrances';
 import { PaymentTrustRow } from './PaymentBadges';
@@ -8,7 +8,21 @@ import { useStore } from '../context/StoreContext';
 export const LuxuryFooter: React.FC = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const { showToast, setPitchDrawerOpen } = useStore();
+  const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolledPastHero(window.scrollY > 280);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const hideFloatingOnMobile =
+    location.pathname.startsWith('/checkout') ||
+    location.pathname.startsWith('/produit/') ||
+    (location.pathname === '/' && !scrolledPastHero);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -211,7 +225,7 @@ export const LuxuryFooter: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating WhatsApp Concierge VIP Button (Bottom Right) */}
+      {/* Floating WhatsApp Concierge VIP Button (Bottom Right, hidden on mobile checkout/product sticky bars) */}
       <button
         onClick={() =>
           showToast(
@@ -220,9 +234,11 @@ export const LuxuryFooter: React.FC = () => {
           )
         }
         aria-label="Conciergerie WhatsApp VIP"
-        className="fixed bottom-5 right-5 z-40 no-print group flex items-center gap-2.5 pl-3.5 pr-4 py-2.5 rounded-full bg-[#12100E]/92 backdrop-blur-xl border border-emerald-500/35 hover:border-emerald-400 shadow-[0_8px_32px_rgba(0,0,0,0.65)] transition-all cursor-pointer"
+        className={`${
+          hideFloatingOnMobile ? 'hidden lg:flex' : 'flex'
+        } fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3.5 sm:right-5 z-30 no-print group items-center gap-2.5 p-2 sm:pl-3.5 sm:pr-4 sm:py-2.5 rounded-full bg-[#12100E]/92 backdrop-blur-xl border border-emerald-500/35 hover:border-emerald-400 shadow-[0_8px_32px_rgba(0,0,0,0.65)] transition-all cursor-pointer`}
       >
-        <span className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+        <span className="w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
           <MessageCircle className="w-4 h-4" />
         </span>
         <span className="hidden sm:inline text-[11px] tracking-[0.14em] uppercase text-[#F4EFE6] group-hover:text-emerald-300 transition-colors">

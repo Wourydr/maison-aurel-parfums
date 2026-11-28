@@ -24,12 +24,30 @@
     color: #F4EFE6;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #0A0908;
     color: #F4EFE6;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Prevent jarring iOS Safari auto-zoom on inputs smaller than 16px */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   /* Custom refined scrollbar */
@@ -47,6 +65,24 @@
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(200, 162, 106, 0.55);
   }
+}
+
+/* Hide scrollbars for horizontal mobile swipe strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area helpers for iPhone / Android gesture bars */
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
 }
 
 /* Luxury Typography Helpers */
@@ -147,20 +183,20 @@
   border: 1px solid rgba(200, 162, 106, 0.16);
 }
 
-/* Engraved metallic gold foil text effect */
+/* Engraved metallic gold foil text effect (rich high-contrast burnished gold on cream linen) */
 .engraved-foil {
   background: linear-gradient(
     135deg,
-    #8F6A32 0%,
-    #D6B172 28%,
-    #FFF2D2 50%,
-    #C59B5A 72%,
-    #7E5A25 100%
+    #52350E 0%,
+    #9C6F27 32%,
+    #B88735 50%,
+    #7B5319 72%,
+    #3D2508 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.32));
+  filter: drop-shadow(0 0.5px 0px rgba(255, 245, 220, 0.55));
 }
 
 /* Print styles for downloadable invoice/receipt */

@@ -1,5 +1,5 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles,
@@ -24,6 +24,20 @@ export const PitchDrawer: React.FC = () => {
     seedDemoCart,
   } = useStore();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolledPastHero(window.scrollY > 280);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const hideOnMobileFocusedRoute =
+    location.pathname.startsWith('/checkout') ||
+    location.pathname.startsWith('/produit/') ||
+    (location.pathname === '/' && !scrolledPastHero);
 
   const jumpTo = (path: string, hash?: string) => {
     setPitchDrawerOpen(false);
@@ -43,21 +57,24 @@ export const PitchDrawer: React.FC = () => {
 
   return (
     <>
-      {/* Discreet Floating Pitch Pill for Merchant Demos */}
+      {/* Discreet Floating Pitch Pill for Merchant Demos (hidden on mobile checkout/product to prevent button collisions) */}
       {!hidePitchBadge && (
         <motion.button
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5 }}
           onClick={() => setPitchDrawerOpen(true)}
-          className="fixed bottom-5 left-5 z-40 no-print group flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#141210]/92 backdrop-blur-xl border border-[#C8A26A]/45 shadow-[0_8px_32px_rgba(0,0,0,0.65)] hover:border-[#E6C994] transition-all cursor-pointer"
+          className={`${
+            hideOnMobileFocusedRoute ? 'hidden lg:flex' : 'flex'
+          } fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-3.5 sm:left-5 z-30 no-print group items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#141210]/92 backdrop-blur-xl border border-[#C8A26A]/45 shadow-[0_8px_32px_rgba(0,0,0,0.65)] hover:border-[#E6C994] transition-all cursor-pointer`}
         >
-          <span className="relative flex h-2.5 w-2.5">
+          <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E6C994] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C8A26A]" />
+            <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-[#C8A26A]" />
           </span>
-          <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#F4EFE6] group-hover:text-[#E6C994] transition-colors">
-            Dossier Démo · Site 10 000$
+          <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#F4EFE6] group-hover:text-[#E6C994] transition-colors">
+            <span className="sm:hidden">Démo 10k$</span>
+            <span className="hidden sm:inline">Dossier Démo · Site 10 000$</span>
           </span>
         </motion.button>
       )}
@@ -79,7 +96,7 @@ export const PitchDrawer: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 32, stiffness: 300 }}
-              className="fixed top-0 left-0 bottom-0 z-[89] w-full max-w-[460px] bg-[#0D0B0A] border-r border-[#C8A26A]/28 flex flex-col shadow-[0_0_90px_rgba(0,0,0,0.92)] no-print"
+              className="fixed top-0 left-0 h-[100dvh] z-[89] w-full max-w-[460px] bg-[#0D0B0A] border-r border-[#C8A26A]/28 flex flex-col shadow-[0_0_90px_rgba(0,0,0,0.92)] safe-top no-print"
             >
               {/* Header */}
               <div className="p-6 border-b border-[#C8A26A]/18 flex items-start justify-between gap-4 bg-gradient-to-b from-[#17130F] to-[#0D0B0A]">
@@ -203,7 +220,7 @@ export const PitchDrawer: React.FC = () => {
               </div>
 
               {/* Footer Quick Demo Actions */}
-              <div className="p-5 border-t border-[#C8A26A]/18 bg-[#110F0D] space-y-2.5">
+              <div className="p-5 safe-bottom border-t border-[#C8A26A]/18 bg-[#110F0D] space-y-2.5">
                 <button
                   onClick={handleDemoCheckout}
                   className="gold-shimmer-btn w-full py-3.5 rounded-full bg-gradient-to-r from-[#B89055] via-[#DFBE85] to-[#C8A26A] text-[#0A0908] font-semibold text-xs tracking-[0.18em] uppercase flex items-center justify-center gap-2 cursor-pointer"

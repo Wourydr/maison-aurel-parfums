@@ -32,7 +32,7 @@ const LuxuryToast: React.FC = () => {
           initial={{ opacity: 0, y: 24, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.96 }}
-          className="fixed bottom-20 right-5 z-[92] max-w-sm rounded-2xl bg-[#141210]/95 backdrop-blur-xl border border-[#C8A26A]/45 px-4 py-3.5 shadow-[0_14px_50px_rgba(0,0,0,0.8)] flex items-start gap-3 no-print"
+          className="fixed top-[calc(env(safe-area-inset-top)+4.5rem)] sm:top-auto sm:bottom-20 left-3.5 right-3.5 sm:left-auto sm:right-5 z-[92] sm:max-w-sm rounded-2xl bg-[#141210]/96 backdrop-blur-xl border border-[#C8A26A]/45 px-4 py-3.5 shadow-[0_14px_50px_rgba(0,0,0,0.85)] flex items-start gap-3 no-print"
         >
           <span className="w-7 h-7 rounded-full bg-[#C8A26A]/18 border border-[#C8A26A]/40 flex items-center justify-center text-[#E6C994] shrink-0 mt-0.5">
             <Sparkles className="w-3.5 h-3.5" />
